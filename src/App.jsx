@@ -505,9 +505,13 @@ function AppContent() {
       // Loop through each item in the cart and place an order using the backend OrderController
       const orderResults = await Promise.all(
         cartItems.map(item => 
-          fetchAuthorized(`/orders/place?visitorId=${user.id}&artworkId=${item.id}`, {
-            method: 'POST'
+        fetchAuthorized(`/orders/place`, {
+          method: 'POST',
+          body: JSON.stringify({
+            visitorId: user.id,
+            artworkId: item.id
           })
+        })
         )
       )
 
